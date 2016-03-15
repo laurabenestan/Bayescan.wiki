@@ -3,10 +3,14 @@
 
 ## Using Bayescan program
 
-### Run Bayescan using command-line
-First perform bayesian program by writing the following command in the terminal:
+***
 
+### Run Bayescan using command-line
+First perform Bayescan program by writing the following command in the terminal:
+
+``
 BayeScan2.1_macos64bits <name of your file> -pr_odds 10000 -burn 100000 -n 10000 -all_trace
+``
 
 ### Go in R environment to visualize results
 
@@ -41,8 +45,9 @@ Rename the columns
 colnames(bayescan)=c("SNP","POST_PROB","LOG10_PO","Q_VALUE","ALPHA","FST")
 ```
 
+Use the information of the Q_value column
 ```{r}
-POST_PROB = 1 & Q_VALUE = 0 == 0.0001 (see comment below on LOG10_PO)
+POST_PROB = 1 & Q_VALUE = 0 == 0.0001 
 attach(bayescan)
 class(bayescan$Q_VALUE)
 bayescan$Q_VALUE <- as.numeric(bayescan$Q_VALUE)
@@ -65,7 +70,7 @@ bayescan$SELECTION<- factor(bayescan$SELECTION)
 levels(bayescan$SELECTION)
 ```
 
-Create subsets of each category of SNP
+Create subsets of each category of SNPs
 ```{r}
 positive <- bayescan[bayescan$SELECTION=="diversifying",]
 neutral <- bayescan[bayescan$SELECTION=="neutral",]
@@ -91,12 +96,12 @@ bayescan[["SELECTION"]] <- factor(bayescan[["SELECTION"]],levels=c("diversifying
 levels(bayescan$SELECTION)
 ```
 
-To have an idea in numbers...
+Observing the number of SNPs of each category
 ```{r}
 xtabs(data=bayescan, ~SELECTION)
 ```
 
-Use ggplot to visualize results.
+Use ggplot to visualize results
 First, define objects
 ```{r}
 graph_title="Bayescan plot"
@@ -111,7 +116,7 @@ Create a scatter plot with ggplot2
 ```{r}
 graph_1<-ggplot(bayescan,aes(x=LOG10_Q,y=FST))
 graph_1+geom_point(aes(colour=bayescan$SELECTION))+
-  scale_colour_manual(name="Selection",values=c("darkred","black","forestgreen"))+
+  scale_colour_manual(name="Selection",values=c("black","red","white"))+
   labs(title=graph_title)+
   labs(x=x_title)+
   labs(y=y_title)+
